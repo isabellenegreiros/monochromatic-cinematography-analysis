@@ -1,4 +1,4 @@
-﻿# Digital Image Processing in Monochromatic Cinematography: A Case Study of The Day He Arrives
+﻿# Digital Image Processing Applied to Monochromatic Cinematography: A Case Study of The Day He Arrives
 
 
 ## Overview
