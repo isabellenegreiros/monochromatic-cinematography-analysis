@@ -196,15 +196,13 @@ The findings characterize the selected standardized images and should not be gen
 
 ## Conclusion
 
-The results demonstrate the applicability of digital image processing and signal processing techniques to the quantitative characterization of selected monochromatic cinematic images.
+The tonal and spatial analyses revealed a predominance of dark tones across the six images, with distinct patterns of contrast and regional intensity distribution.
 
-The tonal and spatial analyses provide complementary descriptions of grayscale intensity, contrast, and local structural variations.
+Spectral analysis showed that low spatial frequencies accounted for most of the AC energy, while digital filtering allowed the separation of broad tonal structures, intermediate spatial variations, and fine-scale details.
 
-Frequency analysis reveals a predominance of low spatial frequencies across the six analyzed images, while digital filtering provides a computational representation of broad tonal structures, intermediate spatial variations, and fine-scale details.
+The near-zero reconstruction and variance decomposition errors confirmed the numerical consistency of the filtering procedure.
 
-The reconstruction and variance decomposition errors support the numerical consistency of the implemented filtering procedure.
-
-This case study illustrates how computational methods can complement the examination of monochromatic imagery while acknowledging the limitations of digital image sources, preprocessing, and sample size.
+This case study demonstrates how digital image and signal processing techniques can support the quantitative characterization of monochromatic cinematography, considering the limitations of digital image sources, preprocessing, and sample size.
 
 ## Technologies
 
@@ -328,13 +326,11 @@ The generated numerical results and visualizations are saved in the `results/` d
 
 ## References
 
-### Recommended Theoretical Reading
+### Theoretical Reference
 
-- Gonzalez, R. C., & Woods, R. E. (2018). *Digital Image Processing*. 4th ed. Pearson.
+- Fisher, R., Perkins, S., Walker, A., & Wolfart, E. (2004). [Hypermedia Image Processing Reference (HIPR2)](https://homepages.inf.ed.ac.uk/rbf/HIPR2/hipr_top.htm).
 
-- Oppenheim, A. V., & Schafer, R. W. (2010). *Discrete-Time Signal Processing*. 3rd ed. Pearson.
-
-These textbooks are listed as recommended theoretical reading relevant to the mathematical and computational methods implemented in this project.
+Relevant topics include intensity histograms, Sobel edge detection, Fourier analysis, and frequency-domain filtering.
 
 ### Film
 
