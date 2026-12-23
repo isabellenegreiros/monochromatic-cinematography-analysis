@@ -1,6 +1,5 @@
-# Digital Image Processing Applied to Monochromatic Cinematography
+﻿# Digital Image Processing in Monochromatic Cinematography: A Case Study of The Day He Arrives
 
-*A Case Study of The Day He Arrives (2011)*
 
 ## Overview
 
@@ -365,3 +364,4 @@ AI-assisted tools were used during code development, debugging, methodological r
 **Isabelle Negreiros**
 
 Electronics Engineering Student
+
