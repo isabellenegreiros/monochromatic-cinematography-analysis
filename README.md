@@ -1,12 +1,12 @@
-﻿# Digital Image Processing Applied to Monochromatic Cinematography: A Case Study of The Day He Arrives (2011)
+# Digital Image Processing Applied to Monochromatic Cinematography
+
+*A Case Study of The Day He Arrives (2011)*
 
 ## Overview
 
-This independent project explores the application of digital image processing techniques to the quantitative analysis of monochromatic cinematic imagery associated with the South Korean film *The Day He Arrives* (2011), directed by Hong Sang-soo, with cinematography by Kim Hyung-koo.
+This project applies digital image processing to monochromatic images associated with the South Korean film *The Day He Arrives* (2011), directed by Hong Sang-soo, with cinematography by Kim Hyung-koo.
 
-The study investigates tonal distribution, spatial intensity patterns, edge information, and spatial frequency components through computational methods implemented in Python.
-
-The project combines concepts from digital image processing, signal processing, and computational analysis within an exploratory case study.
+The exploratory study uses Python to examine tonal distribution, spatial intensity, edges, and spatial frequencies.
 
 ## Objectives
 
@@ -26,7 +26,7 @@ The images were obtained from publicly accessible online publications. Their ind
 To establish a common computational basis, the selected images were:
 
 - Converted to 8-bit grayscale.
-- Standardized to a resolution of 1280 Ã— 720 pixels.
+- Standardized to a resolution of 1280 x 720 pixels.
 - Resampled using Lanczos interpolation.
 - Center-cropped when necessary to preserve proportions without geometric distortion.
 - Saved in PNG format for subsequent processing.
@@ -60,9 +60,9 @@ The intensity distribution is divided into three approximately equal-width inter
 
 | Tonal range | Pixel intensity |
 |---|:---:|
-| Dark | 0â€“84 |
-| Midtone | 85â€“169 |
-| Bright | 170â€“255 |
+| Dark | 0-84 |
+| Midtone | 85-169 |
+| Bright | 170-255 |
 
 These intervals represent operational divisions of the digital grayscale range rather than perceptual brightness categories.
 
@@ -70,7 +70,7 @@ Digital pixel intensity is not equivalent to physical luminance.
 
 ### Spatial Analysis
 
-Each standardized image is divided into a 3 Ã— 3 spatial grid.
+Each standardized image is divided into a 3 x 3 spatial grid.
 
 The mean grayscale intensity of each region is calculated and represented through grayscale heatmaps, allowing the spatial distribution of tonal information to be examined.
 
@@ -92,7 +92,7 @@ The frequency spectrum is divided into three radial bands:
 
 | Frequency band | Range (cycles/pixel) |
 |---|---|
-| Low | 0â€“0.05 |
+| Low | 0-0.05 |
 | Mid | Above 0.05 to 0.20 |
 | High | Above 0.20 |
 
@@ -166,10 +166,10 @@ Image 05 presents the highest high-pass RMS contrast among the six images.
 
 ### Numerical Validation
 
-| Metric | Observed order of magnitude |
+| Metric | Observed range |
 |---|---|
-| Reconstruction RMSE | 10â»Â¹â¶ |
-| Variance decomposition error | 10â»Â¹â· |
+| Reconstruction RMSE | 8.70e-17 to 1.70e-16 |
+| Variance decomposition error | 1.39e-17 to 4.16e-17 |
 
 The reconstruction errors are consistent with floating-point numerical precision.
 
@@ -205,7 +205,7 @@ Frequency analysis reveals a predominance of low spatial frequencies across the 
 
 The reconstruction and variance decomposition errors support the numerical consistency of the implemented filtering procedure.
 
-This independent case study illustrates how computational methods can complement the examination of monochromatic imagery while acknowledging the limitations of digital image sources, preprocessing, and sample size.
+This case study illustrates how computational methods can complement the examination of monochromatic imagery while acknowledging the limitations of digital image sources, preprocessing, and sample size.
 
 ## Technologies
 
@@ -251,7 +251,12 @@ Empty local directories may not appear in the public repository.
 
 ### 1. Clone the repository
 
-Clone or download the repository and open a terminal in the project root directory.
+Clone the repository and enter the project directory:
+
+```powershell
+git clone https://github.com/isabellenegreiros/monochromatic-cinematography-analysis.git
+cd monochromatic-cinematography-analysis
+```
 
 ### 2. Create a virtual environment
 
@@ -284,7 +289,7 @@ frame_06.webp
 frame_07.webp
 ```
 
-The original filenames are retained during standardization.
+The original filename stems are retained; standardized files use the PNG extension.
 
 The analytical results use sequential identifiers from Image 01 to Image 06, according to the following correspondence:
 
@@ -347,7 +352,7 @@ These textbooks are listed as recommended theoretical reading relevant to the ma
 
 ## Copyright Notice
 
-This independent project was developed for educational purposes and personal exploration of digital image processing.
+This project was developed for educational purposes.
 
 The source images and generated PNG visualizations are excluded from the public repository. All rights to the original imagery remain with their respective copyright holders.
 
@@ -360,6 +365,3 @@ AI-assisted tools were used during code development, debugging, methodological r
 **Isabelle Negreiros**
 
 Electronics Engineering Student
-
-Independent Project
-
