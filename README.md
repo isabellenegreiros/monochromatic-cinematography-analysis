@@ -1,19 +1,20 @@
 ﻿# Digital Image Processing Applied to Monochromatic Cinematography: A Case Study of The Day He Arrives
 
-
 ## Overview
 
-This project applies digital image processing to monochromatic images associated with the South Korean film *The Day He Arrives* (2011), directed by Hong Sang-soo, with cinematography by Kim Hyung-koo.
+This exploratory study investigates the monochromatic composition of six digital images associated with the South Korean film *The Day He Arrives* (2011), directed by Hong Sang-soo, with cinematography by Kim Hyung-koo [1, 2].
 
-The exploratory study uses Python to examine tonal distribution, spatial intensity, edges, and spatial frequencies.
+The quantitative investigation of visual properties has been employed in studies of cinematic imagery [3].
+
+This project uses Python to relate the visual characteristics of the selected images to three measurable properties of the digital signal: tonal distribution, spatial structure, and spectral content.
 
 ## Objectives
 
-- Characterize grayscale intensity and RMS contrast.
-- Investigate tonal distribution and spatial intensity patterns.
-- Identify edges and local intensity variations using the Sobel operator.
+- Characterize grayscale intensity, RMS contrast, and tonal distribution.
+- Investigate spatial intensity patterns.
+- Estimate local intensity variations using the Sobel operator.
 - Analyze spatial frequency components using the two-dimensional Discrete Fourier Transform (DFT).
-- Investigate the effects of digital frequency filtering.
+- Separate spatial frequency bands through digital filtering.
 - Evaluate the numerical consistency of frequency decomposition and image reconstruction.
 
 ## Dataset
@@ -24,15 +25,19 @@ The images were obtained from publicly accessible online publications. Their ind
 
 To establish a common computational basis, the selected images were:
 
-- Converted to 8-bit grayscale.
-- Standardized to a resolution of 1280 x 720 pixels.
-- Resampled using Lanczos interpolation.
-- Center-cropped when necessary to preserve proportions without geometric distortion.
+- Converted to 8-bit grayscale [4].
+- Center-cropped when necessary.
+- Resampled using Lanczos interpolation [5, 6].
+- Standardized to a resolution of 1280 × 720 pixels.
 - Saved in PNG format for subsequent processing.
 
 Each standardized image contains 921,600 pixels.
 
+The maximum absolute relative variations observed after standardization were 0.48% in mean intensity and 3.14% in RMS contrast.
+
 Standardization provides a common image size for comparative analysis but may influence tonal properties, spatial composition, and frequency content.
+
+The source code and complete numerical results are available in the project repository [7].
 
 ## Methodology
 
@@ -53,15 +58,31 @@ The computational workflow is organized into eight sequential stages.
 
 Mean grayscale intensity, RMS contrast, grayscale histograms, and intensity distributions are calculated to characterize the tonal properties of each image.
 
-RMS contrast is defined as the standard deviation of pixel intensities around their mean.
+The mean intensity represents the global tonal level, while RMS contrast corresponds to the standard deviation of pixel intensities [8, 9].
+
+The mean intensity and RMS contrast are defined as:
+
+$$
+\mu = \frac{1}{N}\sum_{i=1}^{N} I_i
+$$
+
+$$
+\sigma = \sqrt{\frac{1}{N}\sum_{i=1}^{N}(I_i-\mu)^2}
+$$
+
+Where N is the total number of pixels and Iᵢ is the intensity of each pixel.
+
+For percentage representation, mean intensity and RMS contrast are divided by their respective theoretical maximum values, 255 and 127.5, and multiplied by 100.
+
+Grayscale histograms represent the distribution of pixel intensities [4]. Histogram frequencies are expressed as percentages of the total number of pixels.
 
 The intensity distribution is divided into three approximately equal-width intervals:
 
 | Tonal range | Pixel intensity |
 |---|:---:|
-| Dark | 0-84 |
-| Midtone | 85-169 |
-| Bright | 170-255 |
+| Dark | 0–84 |
+| Midtone | 85–169 |
+| Bright | 170–255 |
 
 These intervals represent operational divisions of the digital grayscale range rather than perceptual brightness categories.
 
@@ -69,61 +90,122 @@ Digital pixel intensity is not equivalent to physical luminance.
 
 ### Spatial Analysis
 
-Each standardized image is divided into a 3 x 3 spatial grid.
+Each standardized image is divided into a 3 × 3 spatial grid.
 
-The mean grayscale intensity of each region is calculated and represented through grayscale heatmaps, allowing the spatial distribution of tonal information to be examined.
+The mean grayscale intensity of each region is calculated and represented through grayscale heatmaps.
 
-The Sobel operator is applied along the horizontal and vertical axes to estimate the spatial intensity gradient.
+This approach allows the identification of regional tonal differences that cannot be determined from the global intensity histogram alone [4].
+
+### Edge Detection
+
+The Sobel operator is applied along the horizontal and vertical axes to estimate local intensity variations [4, 10, 11].
+
+The gradient magnitude is calculated from the horizontal and vertical components:
+
+$$
+G = \sqrt{G_x^2 + G_y^2}
+$$
 
 The resulting gradient magnitude maps highlight local intensity variations, boundaries, and structural details.
 
 Gradient magnitude is treated as an indicator of local intensity variation rather than a direct measurement of optical sharpness.
 
+A common visualization scale from 0 to 250 is adopted for the representative comparison.
+
 ### Frequency Analysis
 
-The two-dimensional Discrete Fourier Transform (DFT) is used to characterize the spatial frequency components of each image.
+The two-dimensional Discrete Fourier Transform (DFT), computed using the Fast Fourier Transform (FFT), is used to characterize the spatial frequency components of each image [4, 10, 12].
 
 Pixel intensities are normalized to the interval [0, 1] before frequency analysis.
 
-The Fourier magnitude spectrum is represented on a logarithmic scale in decibels (dB), allowing frequency components with different amplitudes to be visualized.
+The Fourier magnitude spectrum is normalized by the total number of pixels, centered, and represented on a logarithmic scale in decibels (dB).
 
-The frequency spectrum is divided into three radial bands:
+Low spatial frequencies represent broad tonal variations, while high spatial frequencies are associated with fine-scale details and textures.
+
+Spectral energy is calculated from the squared magnitudes of the normalized Fourier coefficients.
+
+According to Parseval's theorem, the sum of these contributions, excluding the zero-frequency component (DC), corresponds to the variance of the normalized pixel intensities [10].
+
+The relative AC spectral energy is distributed across three radial frequency bands:
 
 | Frequency band | Range (cycles/pixel) |
 |---|---|
-| Low | 0-0.05 |
-| Mid | Above 0.05 to 0.20 |
-| High | Above 0.20 |
+| Low | 0 < f ≤ 0.05 |
+| Mid | 0.05 < f ≤ 0.20 |
+| High | f > 0.20 |
 
 These frequency cutoffs are analytical choices adopted for this case study rather than universal classification standards.
 
 The DC component is excluded from the relative spectral energy calculation, allowing the analysis to focus on spatial intensity variations rather than mean intensity.
 
-Spectral energy is calculated from squared Fourier magnitudes with normalization consistent with Parseval's theorem.
-
 In this context, spectral energy represents a mathematical property of the digital signal, not physical or electrical energy.
 
 ### Digital Filtering
 
-Ideal frequency-domain filters are applied to separate the standardized images into three complementary frequency components:
+Ideal frequency-domain filters are applied to separate the standardized images into three complementary frequency components [4, 10, 12]:
 
 - Low-pass filtering: retains broad spatial intensity variations.
 - Band-pass filtering: isolates intermediate spatial frequency components.
 - High-pass filtering: isolates fine-scale intensity variations, including edges, textures, and possible noise.
 
-The filtered components are reconstructed using the inverse two-dimensional Discrete Fourier Transform.
+The DC component is retained in the low-pass filter to enable complete reconstruction of the standardized input image.
 
-The original standardized input is reconstructed by summing the low-pass, band-pass, and high-pass components.
+The spatial components are obtained using the inverse two-dimensional Discrete Fourier Transform.
 
-The numerical consistency of the decomposition is evaluated using reconstruction Root Mean Square Error (RMSE) and variance decomposition error.
+The standardized input image is reconstructed by summing the three signed filtered components.
 
-The signed filtered components are preserved for numerical calculations. Absolute magnitude is used only for the visualization of band-pass and high-pass components, with a common display scale.
+The numerical consistency of the decomposition is evaluated using reconstruction root mean square error (RMSE) and variance decomposition error.
+
+Absolute magnitude is used only for the visualization of the band-pass and high-pass components.
+
+The input and low-pass images are displayed using a common intensity scale from 0 to 1, while the absolute magnitudes of the band-pass and high-pass components are displayed on a common scale from 0 to 0.05.
 
 ## Main Results
 
+### Tonal Distribution
+
+The following table presents the normalized mean intensity, RMS contrast, and tonal distribution of the six standardized images.
+
+| Image | Mean (%) | RMS (%) | Dark (%) | Midtone (%) | Bright (%) |
+|:---:|---:|---:|---:|---:|---:|
+| 01 | 23.79 | 46.29 | 65.29 | 29.74 | 4.97 |
+| 02 | 15.37 | 38.89 | 83.77 | 13.54 | 2.70 |
+| 03 | 20.27 | 42.37 | 77.33 | 18.10 | 4.57 |
+| 04 | 21.70 | 44.83 | 78.84 | 13.88 | 7.27 |
+| 05 | 40.89 | 53.20 | 48.25 | 30.56 | 21.19 |
+| 06 | 36.74 | 65.26 | 55.09 | 22.73 | 22.18 |
+
+*Percentages may not sum to exactly 100% due to rounding.*
+
+The dark tonal interval presents the largest proportion of pixels in all six images.
+
+Image 02 presents the highest proportion of dark pixels (83.77%), as well as the lowest mean intensity and RMS contrast.
+
+Image 05 presents the highest mean intensity (40.89%), while Image 06 presents the highest RMS contrast (65.26%).
+
+### Spatial Intensity Distribution
+
+Regional intensity analysis reveals differences in the spatial distribution of grayscale values.
+
+In Image 04, the mean intensity varies from 132.77 in the middle-left region, associated with the piano, to 7.09 in the bottom-right region.
+
+In Image 06, the upper-left region presents a mean intensity of 180.55, compared with 36.04 in the middle-right region.
+
+These results demonstrate how regional measurements complement global tonal analysis.
+
+### Edge Detection Results
+
+Image 04 presents the lowest mean Sobel gradient magnitude (30.01), while Image 05 presents the highest (54.04).
+
+These images were selected for representative visual comparison.
+
+In Image 04, the detected contours are concentrated mainly around the piano and the character.
+
+In Image 05, environmental textures and snow details contribute to a greater presence of local intensity variations.
+
 ### Spectral Energy Distribution
 
-The following table presents the relative distribution of non-DC spectral energy across the six standardized images.
+The following table presents the relative distribution of AC spectral energy across the six standardized images.
 
 | Image | Low Frequency | Mid Frequency | High Frequency |
 |:---:|---:|---:|---:|
@@ -136,11 +218,13 @@ The following table presents the relative distribution of non-DC spectral energy
 
 *Percentages may not sum to exactly 100% due to rounding.*
 
-Low spatial frequencies account for approximately 93% to 96% of the non-DC spectral energy in the analyzed images.
+Low spatial frequencies account for between 92.95% and 96.11% of the AC spectral energy in the analyzed images.
 
-Image 05 presents the highest relative contribution of high spatial frequencies, while Image 04 presents the lowest.
+This behavior is consistent with the tendency of spectral power to decrease with increasing spatial frequency observed in natural images [13].
 
-These results indicate that broad spatial intensity variations account for most of the intensity variance within the selected standardized images.
+Image 05 presents the highest relative contribution of high spatial frequencies (1.61%), while Image 04 presents the lowest (0.60%).
+
+These results are consistent with the comparison of their mean Sobel gradient magnitudes.
 
 ### Digital Filtering Results
 
@@ -167,8 +251,8 @@ Image 05 presents the highest high-pass RMS contrast among the six images.
 
 | Metric | Observed range |
 |---|---|
-| Reconstruction RMSE | 8.70e-17 to 1.70e-16 |
-| Variance decomposition error | 1.39e-17 to 4.16e-17 |
+| Reconstruction RMSE | 8.70 × 10⁻¹⁷ to 1.70 × 10⁻¹⁶ |
+| Variance decomposition error | 1.39 × 10⁻¹⁷ to 4.16 × 10⁻¹⁷ |
 
 The reconstruction errors are consistent with floating-point numerical precision.
 
@@ -196,13 +280,13 @@ The findings characterize the selected standardized images and should not be gen
 
 ## Conclusion
 
-The tonal and spatial analyses revealed a predominance of dark tones across the six images, with distinct patterns of contrast and regional intensity distribution.
+Across the six analyzed images, dark tones accounted for the largest proportion of pixels, while low spatial frequencies concentrated most of the AC spectral energy.
 
-Spectral analysis showed that low spatial frequencies accounted for most of the AC energy, while digital filtering allowed the separation of broad tonal structures, intermediate spatial variations, and fine-scale details.
+The spatial and spectral analyses, combined with digital filtering, enabled the characterization of broad tonal structures, local intensity variations, contours, and textures.
 
-The near-zero reconstruction and variance decomposition errors confirmed the numerical consistency of the filtering procedure.
+The reconstruction and variance decomposition errors support the numerical consistency of the implemented filtering procedure.
 
-This case study demonstrates how digital image and signal processing techniques can support the quantitative characterization of monochromatic cinematography, considering the limitations of digital image sources, preprocessing, and sample size.
+This study demonstrates the applicability of digital image and signal processing techniques to the quantitative characterization of monochromatic cinematography, acknowledging the limitations of the selected sample, image cropping, resampling, and compression.
 
 ## Technologies
 
@@ -326,24 +410,31 @@ The generated numerical results and visualizations are saved in the `results/` d
 
 ## References
 
-### Theoretical Reference
+[1] FESTIVAL DE CANNES. [*The Day He Arrives* (2011)](https://www.festival-cannes.com/en/f/the-day-he-arrives/). Film information and credits.
 
-- Fisher, R., Perkins, S., Walker, A., & Wolfart, E. (2004). [Hypermedia Image Processing Reference (HIPR2)](https://homepages.inf.ed.ac.uk/rbf/HIPR2/hipr_top.htm).
+[2] HONG, Sang-soo (dir.). *The Day He Arrives*. South Korea: Jeonwonsa Film Co., 2011.
 
-Relevant topics include intensity histograms, Sobel edge detection, Fourier analysis, and frequency-domain filtering.
+[3] CUTTING, J. E. [How Light and Motion Bathe the Silver Screen](https://doi.org/10.1037/a0036174). *Psychology of Aesthetics, Creativity, and the Arts*, v. 8, n. 3, p. 340–353, 2014.
 
-### Film
+[4] GONZALEZ, R. C.; WOODS, R. E. *Digital Image Processing*. 4th ed. Pearson, 2018.
 
-- Hong, S. (Director). (2011). *The Day He Arrives* (Book chon bang hyang). Jeonwonsa Film Co., South Korea.
+[5] GETREUER, P. [Linear Methods for Image Interpolation](https://doi.org/10.5201/ipol.2011.g_lmii). *Image Processing On Line* (IPOL), v. 1, p. 238–259, 2011.
 
-### Technical Documentation
+[6] PILLOW. [ImageOps.fit](https://pillow.readthedocs.io/en/stable/reference/ImageOps.html#PIL.ImageOps.fit). Technical documentation.
 
-- [Python Documentation](https://docs.python.org/3/)
-- [NumPy Documentation](https://numpy.org/doc/)
-- [SciPy Documentation](https://docs.scipy.org/doc/scipy/)
-- [Pillow Documentation](https://pillow.readthedocs.io/)
-- [Matplotlib Documentation](https://matplotlib.org/stable/)
-- [Pandas Documentation](https://pandas.pydata.org/docs/)
+[7] NEGREIROS, I. V. A. [*Monochromatic Cinematography Analysis*](https://github.com/isabellenegreiros/monochromatic-cinematography-analysis). GitHub, 2026.
+
+[8] BEX, P. J.; MAKOUS, W. [Spatial Frequency, Phase, and the Contrast of Natural Images](https://doi.org/10.1364/JOSAA.19.001096). *Journal of the Optical Society of America A*, v. 19, n. 6, p. 1096–1106, 2002.
+
+[9] NUMPY. [numpy.std](https://numpy.org/doc/stable/reference/generated/numpy.std.html). Technical documentation.
+
+[10] TORRALBA, A.; ISOLA, P.; FREEMAN, W. T. [*Foundations of Computer Vision*](https://visionbook.mit.edu/). Cambridge, Massachusetts: The MIT Press, 2024.
+
+[11] SCIPY. [scipy.ndimage.sobel](https://docs.scipy.org/doc/scipy/reference/generated/scipy.ndimage.sobel.html). Technical documentation.
+
+[12] NUMPY. [Discrete Fourier Transform (numpy.fft)](https://numpy.org/doc/stable/reference/routines.fft.html). Technical documentation.
+
+[13] VAN DER SCHAAF, A.; VAN HATEREN, J. H. [Modelling the Power Spectra of Natural Images: Statistics and Information](https://doi.org/10.1016/0042-6989%2896%2900002-8). *Vision Research*, v. 36, n. 17, p. 2759–2770, 1996.
 
 ## Copyright Notice
 
@@ -360,4 +451,3 @@ AI-assisted tools were used during code development, debugging, methodological r
 **Isabelle Negreiros**
 
 Electronics Engineering Student
-
