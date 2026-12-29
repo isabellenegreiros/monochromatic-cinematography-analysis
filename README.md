@@ -37,14 +37,14 @@ The maximum absolute relative variations observed after standardization were 0.4
 
 Standardization provides a common image size for comparative analysis but may influence tonal properties, spatial composition, and frequency content.
 
-The source code and complete numerical results are available in the project repository [7].
+The source code and numerical CSV results are available in the project repository [7].
 
 ## Methodology
 
 The computational workflow is organized into eight sequential stages.
 
 | Stage | Method |
-|:---:|---|
+|:---:|:---:|
 | 01 | Image standardization |
 | 02 | Tonal analysis |
 | 03 | Grayscale histogram analysis |
@@ -70,7 +70,7 @@ $$
 \sigma = \sqrt{\frac{1}{N}\sum_{i=1}^{N}(I_i-\mu)^2}
 $$
 
-Where N is the total number of pixels and Iᵢ is the intensity of each pixel.
+Here, N is the total number of pixels and Iᵢ is the intensity of each pixel.
 
 For percentage representation, mean intensity and RMS contrast are divided by their respective theoretical maximum values, 255 and 127.5, and multiplied by 100.
 
@@ -79,7 +79,7 @@ Grayscale histograms represent the distribution of pixel intensities [4]. Histog
 The intensity distribution is divided into three approximately equal-width intervals:
 
 | Tonal range | Pixel intensity |
-|---|:---:|
+|:---:|:---:|
 | Dark | 0–84 |
 | Midtone | 85–169 |
 | Bright | 170–255 |
@@ -120,6 +120,8 @@ Pixel intensities are normalized to the interval [0, 1] before frequency analysi
 
 The Fourier magnitude spectrum is normalized by the total number of pixels, centered, and represented on a logarithmic scale in decibels (dB).
 
+A common visualization scale from −120 to −40 dB is adopted for spectral comparison.
+
 Low spatial frequencies represent broad tonal variations, while high spatial frequencies are associated with fine-scale details and textures.
 
 Spectral energy is calculated from the squared magnitudes of the normalized Fourier coefficients.
@@ -129,7 +131,7 @@ According to Parseval's theorem, the sum of these contributions, excluding the z
 The relative AC spectral energy is distributed across three radial frequency bands:
 
 | Frequency band | Range (cycles/pixel) |
-|---|---|
+|:---:|:---:|
 | Low | 0 < f ≤ 0.05 |
 | Mid | 0.05 < f ≤ 0.20 |
 | High | f > 0.20 |
@@ -167,7 +169,7 @@ The input and low-pass images are displayed using a common intensity scale from 
 The following table presents the normalized mean intensity, RMS contrast, and tonal distribution of the six standardized images.
 
 | Image | Mean (%) | RMS (%) | Dark (%) | Midtone (%) | Bright (%) |
-|:---:|---:|---:|---:|---:|---:|
+|:---:|:---:|:---:|:---:|:---:|:---:|
 | 01 | 23.79 | 46.29 | 65.29 | 29.74 | 4.97 |
 | 02 | 15.37 | 38.89 | 83.77 | 13.54 | 2.70 |
 | 03 | 20.27 | 42.37 | 77.33 | 18.10 | 4.57 |
@@ -208,7 +210,7 @@ In Image 05, environmental textures and snow details contribute to a greater pre
 The following table presents the relative distribution of AC spectral energy across the six standardized images.
 
 | Image | Low Frequency | Mid Frequency | High Frequency |
-|:---:|---:|---:|---:|
+|:---:|:---:|:---:|:---:|
 | 01 | 94.69% | 4.31% | 1.00% |
 | 02 | 95.81% | 3.04% | 1.15% |
 | 03 | 93.98% | 5.19% | 0.83% |
@@ -231,7 +233,7 @@ These results are consistent with the comparison of their mean Sobel gradient ma
 The following table presents the RMS contrast of the standardized input images and their respective filtered components.
 
 | Image | Input RMS | Low-pass RMS | Band-pass RMS | High-pass RMS |
-|:---:|---:|---:|---:|---:|
+|:---:|:---:|:---:|:---:|:---:|
 | 01 | 0.2315 | 0.2252 | 0.0480 | 0.0231 |
 | 02 | 0.1944 | 0.1903 | 0.0339 | 0.0209 |
 | 03 | 0.2118 | 0.2054 | 0.0483 | 0.0193 |
@@ -250,7 +252,7 @@ Image 05 presents the highest high-pass RMS contrast among the six images.
 ### Numerical Validation
 
 | Metric | Observed range |
-|---|---|
+|:---:|:---:|
 | Reconstruction RMSE | 8.70 × 10⁻¹⁷ to 1.70 × 10⁻¹⁶ |
 | Variance decomposition error | 1.39 × 10⁻¹⁷ to 4.16 × 10⁻¹⁷ |
 
@@ -375,7 +377,7 @@ The original filename stems are retained; standardized files use the PNG extensi
 The analytical results use sequential identifiers from Image 01 to Image 06, according to the following correspondence:
 
 | Analytical identifier | Source filename |
-|:---:|---|
+|:---:|:---:|
 | Image 01 | frame_01.webp |
 | Image 02 | frame_02.jpg |
 | Image 03 | frame_03.webp |
